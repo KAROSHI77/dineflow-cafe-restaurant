@@ -1,0 +1,25 @@
+{
+  "name": "dineflow-realtime",
+  "version": "3.0.0",
+  "description": "DineFlow — Real-time café & restaurant ordering, live Kitchen Display System (KDS), table reservations, and admin inventory management.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "keywords": [
+    "restaurant",
+    "cafe",
+    "pos",
+    "kitchen-display",
+    "realtime",
+    "sse",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c2d">
+  <meta name="description" content="DineFlow — fresh café & kitchen ordering, table reservations, and real-time order tracking.">
+  <title>DineFlow — Café & Kitchen Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <span>Made fresh every day <span class="spark" aria-hidden="true">✦</span> Open daily, 8 AM – 9 PM</span>
+    <span class="live-pill" id="servicePulse">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="serviceStatusText">Open Now • Avg prep ~12 min</span>
+    </span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="DineFlow home">
+      <span class="brand-mark" aria-hidden="true">d.</span>
+      <span>DineFlow<span class="brand-sub">CAFÉ & KITCHEN</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#menu">Our menu</a>
+      <a href="#reserve">Reserve table</a>
+      <button type="button" class="nav-link-btn" id="openTrackerNav">Track order</button>
+      <a href="#story">Our story</a>
+      <a href="#visit">Find us</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-button" id="openCart" aria-label="Open shopping cart">
+        <span class="cart-icon" aria-hidden="true">♧</span>
+        <span class="cart-label">Your order</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="table-banner" id="tableBanner" hidden>
+    <div class="table-banner-inner">
+      <div class="table-banner-badge">
+        <span aria-hidden="true">🍽️</span>
+        <span id="tableBannerText">Dine-in Mode Active • Table 4 (Free packaging)</span>
+      </div>
+      <div class="table-banner-actions">
+        <label for="inlineTableSelect" style="font-size:11px;font-weight:600;">Switch table:</label>
+        <select class="table-select-inline" id="inlineTableSelect" aria-label="Select dining table"></select>
+        <button type="button" class="btn-mini" id="clearTableMode">Switch to Pickup</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div style="padding: 0 30px;">
+      <div class="active-order-bar" id="activeOrderBar" hidden>
+        <div class="active-order-info">
+          <span class="status-chip" id="barOrderStatus">Pending</span>
+          <span>Order <strong id="barOrderNumber">DF-1001</strong> • <span id="barOrderEta">Est. 15 min</span></span>
+        </div>
+        <button type="button" class="btn-mini" id="barViewTracker">Track Live Status →</button>
+      </div>
+    </div>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GOOD FOOD, GOOD MOOD</p>
+        <h1>Made with care.<br><em>Served with joy.</em></h1>
+        <p class="hero-description">Your neighborhood spot for slow coffees, relaxed lunches, dinner favourites, and seamless ordering for dine-in, pickup, or delivery.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#menu">Explore the menu <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#reserve">Book a table</a>
+          <button type="button" class="text-link" id="heroDineInBtn" style="border:0;background:transparent;padding:0;">Ordering at a table? →</button>
+        </div>
+        <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span><span><strong>4.9/5</strong> loved by our local community • Freshly prepared to order</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85" alt="Freshly brewed coffee and a warm café setting" class="hero-image">
+          <div class="image-stamp"><span>FRESH</span><span>LOCAL</span><span>ALWAYS</span></div>
+        </div>
+        <div class="floating-note"><span class="note-leaf" aria-hidden="true">✳</span><span>Made fresh<br>every single day</span></div>
+      </div>
+      <div class="hero-bottom-line"><span>GOOD INGREDIENTS. NO SHORTCUTS.</span><span>ORDER ONLINE OR AT YOUR TABLE ↓</span></div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SOMETHING FOR EVERY MOOD</p>
+          <h2>A menu worth<br><em>slowing down for.</em></h2>
+        </div>
+        <p class="section-intro">Customize your milk choice, spice level, or preparation notes on any dish — prepared fresh and tracked live until ready.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter menu items">
+          <button class="category-tab active" data-category="all">Everything</button>
+          <button class="category-tab" data-category="coffee">Coffee & tea</button>
+          <button class="category-tab" data-category="brunch">Brunch</button>
+          <button class="category-tab" data-category="bakes">Bakes & treats</button>
+          <button class="category-tab" data-category="starters">Starters</button>
+          <button class="category-tab" data-category="mains">Main courses</button>
+          <button class="category-tab" data-category="sides">Sides</button>
+        </div>
+
+        <div class="menu-right-tools">
+          <select class="dietary-select" id="dietaryFilter" aria-label="Dietary preference">
+            <option value="all">All Dietary</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+            <option value="Dairy-Free">Dairy-Free</option>
+          </select>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="menuSearch" type="search" placeholder="Find your favourite..." aria-label="Search menu">
+          </label>
+        </div>
+      </div>
+
+      <div class="menu-meta">
+        <span id="menuResultCount">Loading menu…</span>
+        <span>VEGETARIAN & VEGAN OPTIONS <span class="tiny-dot"></span></span>
+      </div>
+
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+      <div class="menu-footnote">
+        <span class="tiny-sparkle">✳</span>
+        <span>Use promo code <strong>WELCOME10</strong> (10% off ₹200+) or <strong>DINE50</strong> (₹50 off ₹300+) in your basket.</span>
+      </div>
+    </section>
+
+    <section class="reserve-section" id="reserve">
+      <div class="reserve-box">
+        <div class="reserve-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> RESERVE YOUR CORNER</p>
+          <h2>Save a table<br><em>before you arrive.</em></h2>
+          <p>Whether it's a quiet coffee catch-up or a weekend brunch with friends, reserve your preferred table in seconds.</p>
+          <ul class="reserve-perks">
+            <li>✓ Instant booking confirmation code</li>
+            <li>✓ Choose Indoor Dining, Garden Patio, or Window Booth</li>
+            <li>✓ No prepayment required</li>
+          </ul>
+        </div>
+
+        <form class="reserve-form" id="reserveForm">
+          <div>
+            <label class="form-label" for="resName">Your name</label>
+            <input class="form-input" id="resName" required minlength="2" placeholder="e.g. Ananya Rao">
+          </div>
+          <div>
+            <label class="form-label" for="resPhone">Phone number</label>
+            <input class="form-input" id="resPhone" type="tel" required pattern="[0-9 +()-]{8,16}" placeholder="e.g. 98765 43210">
+          </div>
+          <div>
+            <label class="form-label" for="resDate">Date</label>
+            <input class="form-input" id="resDate" type="date" required>
+          </div>
+          <div>
+            <label class="form-label" for="resTime">Time slot</label>
+            <select class="form-input" id="resTime" required>
+              <option value="09:30">09:30 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="13:00">01:00 PM</option>
+              <option value="16:30">04:30 PM</option>
+              <option value="19:00" selected>07:00 PM</option>
+              <option value="20:15">08:15 PM</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="resGuests">Party size</label>
+            <select class="form-input" id="resGuests">
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="resArea">Seating preference</label>
+            <select class="form-input" id="resArea">
+              <option value="Indoor">Indoor Dining</option>
+              <option value="Garden Patio">Garden Patio</option>
+              <option value="Window Booth">Window Booth</option>
+            </select>
+          </div>
+          <div class="full-span">
+            <label class="form-label" for="resNotes">Special requests (optional)</label>
+            <input class="form-input" id="resNotes" placeholder="High chair, birthday candle, quiet corner…">
+          </div>
+          <div class="full-span">
+            <button type="submit" class="button button-dark" style="width:100%;">Confirm Table Reservation <span>→</span></button>
+          </div>
+          <div class="reserve-confirmation" id="reserveConfirmation" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=85" alt="Warm, inviting café interior with tables and plants" loading="lazy">
+        <div class="story-image-caption">A TABLE FOR EVERYONE.</div>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE DINEFLOW WAY</p>
+        <h2>Not just a café.<br><em>Your little pause.</em></h2>
+        <p>We believe good food doesn't need to be complicated. Just lovely ingredients, thoughtful craftsmanship, and people who care about every cup and plate.</p>
+        <p>Drop in after a busy morning, reserve a table for weekend brunch, or order ahead for effortless pickup with live order updates.</p>
+        <a class="button button-outline" href="#visit">Come say hello <span aria-hidden="true">↗</span></a>
+        <div class="story-stats">
+          <div><strong>100%</strong><span>made fresh</span></div>
+          <div><strong>Daily</strong><span>artisanal bakes</span></div>
+          <div><strong>Live</strong><span>order tracking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section section-pad" id="visit">
+      <div class="visit-card">
+        <div class="visit-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR TABLE IS WAITING</p>
+          <h2>Good things<br><em>are closer than you think.</em></h2>
+          <p>Bring a friend, bring a book, or just bring yourself. We'll take care of the rest.</p>
+          <div class="visit-details">
+            <div><span class="detail-icon" aria-hidden="true">⌖</span><span><strong>Find our little corner</strong><br>12 Garden Lane, Bengaluru, India</span></div>
+            <div><span class="detail-icon" aria-hidden="true">◷</span><span><strong>We're here for you</strong><br>Every day, 8:00 AM – 9:00 PM</span></div>
+          </div>
+          <a class="button button-light" href="https://maps.google.com/?q=Bengaluru" target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="visit-art" aria-hidden="true">
+          <div class="sun-disc"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+          <div class="art-cup"><div class="cup-coffee"></div><div class="cup-handle"></div></div>
+          <span class="art-caption">TAKE A MOMENT.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">d.</span><span>DineFlow<span class="brand-sub">CAFÉ & KITCHEN</span></span></a>
+    <p>Good food. Thoughtful moments. Your kind of place.</p>
+    <div class="footer-links">
+      <a href="#menu">Our Menu</a>
+      <a href="#reserve">Reserve a Table</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit Us</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> DineFlow Café & Kitchen.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
+    <div class="drawer-header">
+      <div><p class="eyebrow">THE GOOD STUFF</p><h2>Your order<span class="drawer-count" id="drawerCount"></span></h2></div>
+      <button class="icon-button" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-empty" id="cartEmpty">
+      <span class="empty-icon" aria-hidden="true">♡</span>
+      <h3>Your basket is taking a nap.</h3>
+      <p>Add something delicious from the menu and it'll show up here.</p>
+      <button class="button button-dark" id="browseMenu">Explore the menu</button>
+    </div>
+
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Promo code (e.g. WELCOME10)" aria-label="Promo code">
+        <button type="button" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-feedback" id="promoFeedback"></p>
+      <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="summary-line discount" id="discountRow" hidden><span>Promo discount</span><strong id="cartDiscount">-₹0</strong></div>
+      <div class="summary-line"><span>GST (5%)</span><strong id="cartGst">₹0</strong></div>
+      <div class="summary-line"><span>Packaging <small id="packagingHint"></small></span><strong id="packagingCost">₹10</strong></div>
+      <div class="summary-line total-line"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button class="button button-dark checkout-button" id="checkoutButton">Continue to checkout <span>→</span></button>
+    </div>
+  </aside>
+
+  <!-- Customize Item Modal -->
+  <dialog class="checkout-dialog" id="customizeDialog">
+    <form id="customizeForm" method="dialog">
+      <div class="dialog-top">
+        <div><p class="eyebrow">CUSTOMIZE YOUR DISH</p><h2 id="custTitle">Item Name</h2></div>
+        <button type="button" class="icon-button" id="closeCustomize" aria-label="Close customization">×</button>
+      </div>
+      <div class="customize-hero">
+        <img id="custImage" src="" alt="">
+        <div>
+          <strong id="custPrice" style="color:var(--forest);font-size:15px;">₹0</strong>
+          <p id="custDesc" style="margin:4px 0 0;font-size:11px;color:var(--muted);"></p>
+        </div>
+      </div>
+      <div id="custOptionsContainer"></div>
+      <label class="form-label" for="custNotes">Special instructions (optional)</label>
+      <input class="form-input" id="custNotes" maxlength="120" placeholder="e.g. Less ice, extra crispy, no nuts…">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+        <span class="form-label" style="margin:0;">Quantity</span>
+        <div class="quantity-control" style="margin:0;">
+          <button type="button" id="custQtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="custQtyValue">1</span>
+          <button type="button" id="custQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="checkout-total">
+        <span>Item total</span>
+        <strong id="custLiveTotal">₹0</strong>
+      </div>
+      <button type="submit" class="button button-dark checkout-button">Add to order <span>+</span></button>
+    </form>
+  </dialog>
+
+  <!-- Checkout Modal -->
+  <dialog class="checkout-dialog" id="checkoutDialog">
+    <form id="checkoutForm" method="dialog">
+      <div class="dialog-top">
+        <div><p class="eyebrow">ALMOST THERE</p><h2>Complete your order.</h2></div>
+        <button type="button" class="icon-button" id="closeCheckout" aria-label="Close checkout">×</button>
+      </div>
+      <p class="dialog-intro">Choose dine-in, pickup, or delivery and receive instant live status updates on your order.</p>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="form-label" for="customerName">Your name</label>
+          <input class="form-input" id="customerName" name="customerName" required minlength="2" placeholder="e.g. Aanya Sharma">
+        </div>
+        <div>
+          <label class="form-label" for="customerPhone">Phone number</label>
+          <input class="form-input" id="customerPhone" name="customerPhone" type="tel" required pattern="[0-9 +()-]{8,16}" placeholder="e.g. 98765 43210">
+        </div>
+      </div>
+
+      <label class="form-label">How would you like it?</label>
+      <div class="pill-group" id="orderTypeGroup">
+        <label class="pill-radio"><input type="radio" name="orderType" value="Pickup" checked><span>🛍️ Pickup</span></label>
+        <label class="pill-radio"><input type="radio" name="orderType" value="Dine-in"><span>🍽️ Dine-in</span></label>
+        <label class="pill-radio"><input type="radio" name="orderType" value="Delivery"><span>🛵 Delivery</span></label>
+      </div>
+
+      <div id="tableFieldWrap" hidden>
+        <label class="form-label" for="checkoutTable">Select table number (free packaging)</label>
+        <select class="form-input" id="checkoutTable" name="tableNumber"></select>
+      </div>
+
+      <div id="addressFieldWrap" hidden>
+        <label class="form-label" for="deliveryAddress">Delivery address</label>
+        <input class="form-input" id="deliveryAddress" name="deliveryAddress" placeholder="Flat / Street / Landmark">
+      </div>
+
+      <label class="form-label">Payment method</label>
+      <div class="pill-group">
+        <label class="pill-radio"><input type="radio" name="paymentMethod" value="UPI" checked><span>UPI</span></label>
+        <label class="pill-radio"><input type="radio" name="paymentMethod" value="Card"><span>Card</span></label>
+        <label class="pill-radio"><input type="radio" name="paymentMethod" value="Pay at Counter"><span>Pay at Counter</span></label>
+      </div>
+
+      <label class="form-label" for="orderNotes">Order note (optional)</label>
+      <input class="form-input" id="orderNotes" name="notes" maxlength="200" placeholder="Cutlery needed, ring bell on arrival…">
+
+      <div class="checkout-total">
+        <span>Total payable (incl. 5% GST)</span>
+        <strong id="checkoutTotal">₹0</strong>
+      </div>
+      <button class="button button-dark checkout-button" id="placeOrderSubmit" type="submit">Place order now <span>→</span></button>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </dialog>
+
+  <!-- Live Order Tracker & Receipt Modal -->
+  <dialog class="checkout-dialog" id="trackerDialog">
+    <div class="dialog-top">
+      <div><p class="eyebrow">REAL-TIME ORDER STATUS</p><h2>Live Order Tracker</h2></div>
+      <button type="button" class="icon-button no-print" id="closeTracker" aria-label="Close tracker">×</button>
+    </div>
+
+    <form class="tracker-lookup no-print" id="trackerLookupForm">
+      <input class="form-input" id="trackerSearchInput" placeholder="Enter order # (e.g. DF-1001)">
+      <button type="submit" class="button button-dark" style="min-height:40px;">Track</button>
+    </form>
+
+    <div id="trackerBody">
+      <p style="font-size:12px;color:var(--muted);">Enter your order number above or place a new order to follow your food preparation live in real time.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/storefront.js"></script>
+</body>
+</html>
